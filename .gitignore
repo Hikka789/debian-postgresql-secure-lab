@@ -1,0 +1,22 @@
+# Virtual machine disks and exports
+*.ova
+*.ovf
+*.vmdk
+*.vdi
+*.vbox
+*.iso
+
+# Secrets and encrypted/private backups
+.env
+*.pem
+*.key
+*.gpg
+*.dump
+*.sql
+
+# Temporary and generated files
+*.tmp
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
