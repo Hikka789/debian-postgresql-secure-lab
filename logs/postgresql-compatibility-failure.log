@@ -1,0 +1,14 @@
+kira@debian:~$ sudo journalctl -u postgresql@17-main --since "5 minutes ago" --no-pager
+Dec 11 09:41:39 debian systemd[1]: Stopping postgresql@17-main.service - PostgreSQL Cluster 17-main...
+Dec 11 09:41:39 debian systemd[1]: postgresql@17-main.service: Deactivated successfully.
+Dec 11 09:41:39 debian systemd[1]: Stopped postgresql@17-main.service - PostgreSQL Cluster 17-main.
+Dec 11 09:41:39 debian systemd[1]: postgresql@17-main.service: Consumed 523ms CPU time, 69.5M memory peak.
+Dec 11 09:41:39 debian systemd[1]: Starting postgresql@17-main.service - PostgreSQL Cluster 17-main...
+Dec 11 09:41:39 debian postgresql@17-main[2002]: Error: /usr/lib/postgresql/17/bin/pg_ctl /usr/lib/postgresql/17/bin/pg_ctl start -D /data/pgdata -l /var/log/postgresql/postgresql-17-main.log -s -o  -c config_file="/etc/postgresql/17/main/postgresql.conf"  exited with status 1:
+Dec 11 09:41:39 debian postgresql@17-main[2002]: 2026-12-11 06:41:39.549 GMT [2007] LOG:  unrecognized configuration parameter "compatibility_test_parameter" in file "/etc/postgresql/17/main/postgresql.conf" line 867
+Dec 11 09:41:39 debian postgresql@17-main[2002]: 2026-12-11 06:41:39.549 GMT [2007] FATAL:  configuration file "/etc/postgresql/17/main/postgresql.conf" contains errors
+Dec 11 09:41:39 debian postgresql@17-main[2002]: pg_ctl: could not start server
+Dec 11 09:41:39 debian postgresql@17-main[2002]: Examine the log output.
+Dec 11 09:41:39 debian systemd[1]: postgresql@17-main.service: Can't open PID file '/run/postgresql/17-main.pid' (yet?) after start: No such file or directory
+Dec 11 09:41:39 debian systemd[1]: postgresql@17-main.service: Failed with result 'protocol'.
+Dec 11 09:41:39 debian systemd[1]: Failed to start postgresql@17-main.service - PostgreSQL Cluster 17-main.

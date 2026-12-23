@@ -1,0 +1,35 @@
+kira@debian:~$ sudo ausearch -m USER_AUTH --success no -ts today -i
+----
+type=USER_AUTH msg=audit(12/08/2026 09:49:54.459:205) : pid=1826 uid=kira auid=kira ses=2 subj=unconfined msg='op=PAM:authentication grantors=? acct=kira exe=/usr/bin/sudo hostname=? addr=? terminal=/dev/pts/0 res=failed' 
+----
+type=USER_AUTH msg=audit(12/08/2026 09:56:09.315:282) : pid=1934 uid=kira auid=kira ses=2 subj=unconfined msg='op=PAM:authentication grantors=? acct=auditor exe=/usr/bin/su hostname=? addr=? terminal=/dev/pts/0 res=failed' 
+
+kira@debian:~$ sudo journalctl --since "30 minutes ago" --no-pager | grep -Ei 'authentication failure|pam_unix|Failed password|su:'
+Dec 08 09:49:29 debian lightdm[1311]: pam_unix(lightdm-greeter:session): session opened for user lightdm(uid=106) by (uid=0)
+Dec 08 09:49:29 debian (systemd)[1317]: pam_unix(systemd-user:session): session opened for user lightdm(uid=106) by lightdm(uid=0)
+Dec 08 09:49:29 debian lightdm[1311]: pam_unix(lightdm-greeter:session): session opened for user lightdm(uid=106) by (uid=0)
+Dec 08 09:49:42 debian lightdm[1311]: pam_unix(lightdm-greeter:session): session closed for user lightdm
+Dec 08 09:49:42 debian lightdm[1311]: pam_unix(lightdm-greeter:session): session closed for user lightdm
+Dec 08 09:49:42 debian lightdm[1402]: pam_unix(lightdm:session): session opened for user kira(uid=1000) by kira(uid=0)
+Dec 08 09:49:43 debian (systemd)[1418]: pam_unix(systemd-user:session): session opened for user kira(uid=1000) by kira(uid=0)
+Dec 08 09:49:54 debian sudo[1826]: pam_unix(sudo:auth): authentication failure; logname=kira uid=1000 euid=0 tty=/dev/pts/0 ruser=kira rhost=  user=kira
+Dec 08 09:50:01 debian sudo[1826]: pam_unix(sudo:session): session opened for user root(uid=0) by kira(uid=1000)
+Dec 08 09:50:01 debian sudo[1826]: pam_unix(sudo:session): session closed for user root
+Dec 08 09:50:43 debian sudo[1843]: pam_unix(sudo:session): session opened for user root(uid=0) by kira(uid=1000)
+Dec 08 09:50:43 debian sudo[1843]: pam_unix(sudo:session): session closed for user root
+Dec 08 09:53:36 debian sudo[1856]: pam_unix(sudo:session): session opened for user root(uid=0) by kira(uid=1000)
+Dec 08 09:53:36 debian sudo[1856]: pam_unix(sudo:session): session closed for user root
+Dec 08 09:54:13 debian sudo[1865]: pam_unix(sudo:session): session opened for user root(uid=0) by kira(uid=1000)
+Dec 08 09:54:13 debian sudo[1865]: pam_unix(sudo:session): session closed for user root
+Dec 08 09:54:46 debian sudo[1885]: pam_unix(sudo:session): session opened for user root(uid=0) by kira(uid=1000)
+Dec 08 09:54:46 debian sudo[1885]: pam_unix(sudo:session): session closed for user root
+Dec 08 09:54:57 debian sudo[1890]: pam_unix(sudo:session): session opened for user root(uid=0) by kira(uid=1000)
+Dec 08 09:54:57 debian sudo[1890]: pam_unix(sudo:session): session closed for user root
+Dec 08 09:55:01 debian CRON[1921]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+Dec 08 09:55:01 debian CRON[1921]: pam_unix(cron:session): session closed for user root
+Dec 08 09:56:09 debian su[1934]: pam_unix(su-l:auth): authentication failure; logname=kira uid=1000 euid=0 tty=/dev/pts/0 ruser=kira rhost=  user=auditor
+Dec 08 09:56:37 debian sudo[1939]: pam_unix(sudo:session): session opened for user appuser(uid=1003) by kira(uid=1000)
+Dec 08 09:56:37 debian sudo[1939]: pam_unix(sudo:session): session closed for user appuser
+Dec 08 09:59:35 debian sudo[1957]: pam_unix(sudo:session): session opened for user root(uid=0) by kira(uid=1000)
+Dec 08 09:59:35 debian sudo[1957]: pam_unix(sudo:session): session closed for user root
+Dec 08 10:00:43 debian sudo[1964]: pam_unix(sudo:session): session opened for user root(uid=0) by kira(uid=1000)

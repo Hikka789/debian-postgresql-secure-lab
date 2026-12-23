@@ -1,0 +1,98 @@
+kira@debian:~$ sudo mkdir -p /tmp/stage9_restore_test
+kira@debian:~$ sudo gpg --output /tmp/stage9_restore_test/stage9_backup.tar.gz --decrypt /root/stage9_backup.tar.gz.gpg
+gpg: AES256.CFB encrypted data
+gpg: encrypted with 1 passphrase
+kira@debian:~$ sudo tar -xzvf /tmp/stage9_restore_test/stage9_backup.tar.gz -C /tmp/stage9_restore_test/
+stage9_package/
+stage9_package/audit/
+stage9_package/audit/audit.log
+stage9_package/backups/
+stage9_package/backups/postgres_globals_20261213_133835.sql
+stage9_package/backups/backup_20261213_133835.sha256
+stage9_package/backups/company_db_20261213_133835.dump
+stage9_package/backups/postgresql_config_20261213_133835.tar.gz
+stage9_package/postgresql_logs/
+stage9_package/postgresql_logs/postgresql-2026-12-14_111918.log
+kira@debian:~$ sudo find /tmp/stage9_restore_test/stage9_package -type f -printf '%P | %s байт\n'
+postgresql_logs/postgresql-2026-12-14_111918.log | 3764 байт
+backups/postgresql_config_20261213_133835.tar.gz | 23926 байт
+backups/company_db_20261213_133835.dump | 17793 байт
+backups/backup_20261213_133835.sha256 | 308 байт
+backups/postgres_globals_20261213_133835.sql | 2685 байт
+audit/audit.log | 1873144 байт
+kira@debian:~$ sudo -u postgres pg_restore --list /tmp/stage9_restore_test/stage9_package/backups/company_db_20261213_133835.dump
+;
+; Archive created at 2026-12-13 13:38:35 MSK
+;     dbname: company_db
+;     TOC Entries: 54
+;     Compression: gzip
+;     Dump Version: 1.16-0
+;     Format: CUSTOM
+;     Integer: 4 bytes
+;     Offset: 8 bytes
+;     Dumped from database version: 17.12 (Debian 17.12-1.pgdg13+1)
+;     Dumped by pg_dump version: 17.12 (Debian 17.12-1.pgdg13+1)
+;
+;
+; Selected TOC Entries:
+;
+3486; 0 0 ACL - SCHEMA public pg_database_owner
+226; 1259 16448 TABLE public audit_log postgres
+3487; 0 0 ACL public TABLE audit_log postgres
+225; 1259 16447 SEQUENCE public audit_log_audit_id_seq postgres
+3488; 0 0 ACL public SEQUENCE audit_log_audit_id_seq postgres
+228; 1259 16457 TABLE public backup_restore_test postgres
+227; 1259 16456 SEQUENCE public backup_restore_test_id_seq postgres
+3489; 0 0 SEQUENCE OWNED BY public backup_restore_test_id_seq postgres
+218; 1259 16391 TABLE public departments postgres
+3490; 0 0 ACL public TABLE departments postgres
+220; 1259 16400 TABLE public employees postgres
+3491; 0 0 ACL public TABLE employees postgres
+223; 1259 16438 VIEW public company_report postgres
+3492; 0 0 ACL public TABLE company_report postgres
+217; 1259 16390 SEQUENCE public departments_department_id_seq postgres
+3493; 0 0 SEQUENCE OWNED BY public departments_department_id_seq postgres
+3494; 0 0 ACL public SEQUENCE departments_department_id_seq postgres
+219; 1259 16399 SEQUENCE public employees_employee_id_seq postgres
+3495; 0 0 SEQUENCE OWNED BY public employees_employee_id_seq postgres
+3496; 0 0 ACL public SEQUENCE employees_employee_id_seq postgres
+222; 1259 16412 TABLE public projects postgres
+3497; 0 0 ACL public TABLE projects postgres
+224; 1259 16442 VIEW public project_report postgres
+3498; 0 0 ACL public TABLE project_report postgres
+221; 1259 16411 SEQUENCE public projects_project_id_seq postgres
+3499; 0 0 SEQUENCE OWNED BY public projects_project_id_seq postgres
+3500; 0 0 ACL public SEQUENCE projects_project_id_seq postgres
+3306; 2604 16460 DEFAULT public backup_restore_test id postgres
+3302; 2604 16394 DEFAULT public departments department_id postgres
+3303; 2604 16403 DEFAULT public employees employee_id postgres
+3304; 2604 16415 DEFAULT public projects project_id postgres
+3476; 0 16448 TABLE DATA public audit_log postgres
+3478; 0 16457 TABLE DATA public backup_restore_test postgres
+3470; 0 16391 TABLE DATA public departments postgres
+3472; 0 16400 TABLE DATA public employees postgres
+3474; 0 16412 TABLE DATA public projects postgres
+3501; 0 0 SEQUENCE SET public audit_log_audit_id_seq postgres
+3502; 0 0 SEQUENCE SET public backup_restore_test_id_seq postgres
+3503; 0 0 SEQUENCE SET public departments_department_id_seq postgres
+3504; 0 0 SEQUENCE SET public employees_employee_id_seq postgres
+3505; 0 0 SEQUENCE SET public projects_project_id_seq postgres
+3317; 2606 16455 CONSTRAINT public audit_log audit_log_pkey postgres
+3319; 2606 16463 CONSTRAINT public backup_restore_test backup_restore_test_pkey postgres
+3309; 2606 16398 CONSTRAINT public departments departments_department_name_key postgres
+3311; 2606 16396 CONSTRAINT public departments departments_pkey postgres
+3313; 2606 16405 CONSTRAINT public employees employees_pkey postgres
+3315; 2606 16417 CONSTRAINT public projects projects_pkey postgres
+3320; 2606 16406 FK CONSTRAINT public employees employees_department_id_fkey postgres
+3321; 2606 16418 FK CONSTRAINT public projects projects_employee_id_fkey postgres
+kira@debian:~$ sudo tar -tzf /tmp/stage9_restore_test/stage9_package/backups/postgresql_config_20261213_133835.tar.gz
+main/
+main/pg_hba.conf.bak
+main/start.conf
+main/postgresql.conf.bak
+main/pg_ident.conf
+main/postgresql.conf
+main/environment
+main/pg_hba.conf
+main/conf.d/
+main/pg_ctl.conf
